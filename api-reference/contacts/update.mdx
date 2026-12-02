@@ -25,7 +25,7 @@ Envie apenas os campos que deseja alterar. Campos não incluídos no corpo perma
 |-------|------|-----------|
 | `name` | string | Nome completo |
 | `email` | string\|null | Email (envie `null` para limpar) |
-| `phone` | string\|null | Telefone (envie `null` para limpar). Ao alterar o número, a SocialSell atualiza automaticamente a identidade usada pelo WhatsApp |
+| `phone` | string\|null | Telefone (envie `null` para limpar). Ao alterar o número, o SocialSell atualiza automaticamente a identidade usada pelo WhatsApp |
 | `instagram_username` | string\|null | Username do Instagram |
 | `messenger_psid` | string\|null | PSID do Messenger |
 | `company_id` | string\|null | ID da empresa (envie `null` para desvincular) |
@@ -76,7 +76,7 @@ Os campos `tags` e `custom_fields` **substituem** os valores anteriores por comp
 
 Os campos têm o mesmo formato de [Criar contato](/api-reference/contacts/create#marketing):
 
-- **`marketing_consent`** registra a autorização que você coletou fora da SocialSell, como o aceite no formulário do seu site. `source` é obrigatório com `given: true`; `method` padrão é `form`. Enviar a mesma autorização de novo não grava nada e preserva a data original. `given: false` remove a autorização.
+- **`marketing_consent`** registra a autorização que você coletou fora do SocialSell, como o aceite no formulário do seu site. `source` é obrigatório com `given: true`; `method` padrão é `form`. Enviar a mesma autorização de novo não grava nada e preserva a data original. `given: false` remove a autorização.
 - **`marketing_opt_out`** registra o descadastro com origem `api`. O descadastro vence a autorização: o contato fica fora de todo envio promocional, mesmo autorizado. Registrar autorização **não** desfaz um descadastro — para isso envie `opted_out: false`.
 
 Quando o próprio cliente desligou as promoções pelo WhatsApp (`opt_out.source` igual a `meta_preference` ou `meta_error_131050`), só ele pode reativar, pelo próprio WhatsApp. `opted_out: false` nesse caso devolve `409 OPT_OUT_LOCKED` e **nada** do corpo é gravado.

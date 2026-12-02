@@ -70,7 +70,7 @@ Mudança sem período de transição em `/v1/ai-agents`. Ajuste a integração n
 - `POST /v1/contacts` passa a preparar automaticamente a identidade de WhatsApp quando recebe um `phone` válido.
 - `PATCH /v1/contacts/:id` atualiza a identidade de envio ao trocar o telefone e deixa de manter o destinatário anterior.
 - `POST /v1/messages/send` resolve e autorrepara contatos antigos que possuem telefone, mas ainda não possuem a identidade interna materializada.
-- O integrador informa somente `phone`. JID e identificadores do provedor são detalhes internos da SocialSell.
+- O integrador informa somente `phone`. JID e identificadores do provedor são detalhes internos do SocialSell.
 - Para contatos sem telefone utilizável, o código legado `NO_WHATSAPP_JID` permanece por compatibilidade e agora traz orientação sobre telefone e `reason: "WHATSAPP_PHONE_REQUIRED"`.
 
 ---

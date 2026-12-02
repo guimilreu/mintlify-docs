@@ -67,7 +67,7 @@ O contato criado por aqui **não entra em nenhuma conversa nem negócio** automa
 
 ## Marketing
 
-`marketing_consent` registra a **autorização** que você coletou fora da SocialSell — por exemplo, o aceite no formulário do seu site:
+`marketing_consent` registra a **autorização** que você coletou fora do SocialSell — por exemplo, o aceite no formulário do seu site:
 
 | Campo | Tipo | Obrigatório | Descrição |
 |-------|------|-------------|-----------|
@@ -157,7 +157,7 @@ curl -X POST https://api.socialsell.ai/v1/contacts \
 A criação do contato dispara o evento `contact.created` em webhooks configurados. Quando a resposta é `200` (contato já existia), nenhum evento é disparado.
 
 <Note>
-Você informa apenas `phone`. A SocialSell resolve e mantém internamente a identidade necessária para enviar pelo WhatsApp. O campo `whatsapp_jid` é somente leitura e não deve ser enviado na criação.
+Você informa apenas `phone`. O SocialSell resolve e mantém internamente a identidade necessária para enviar pelo WhatsApp. O campo `whatsapp_jid` é somente leitura e não deve ser enviado na criação.
 </Note>
 
 ## Erros

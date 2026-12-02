@@ -34,7 +34,7 @@ O `channel` aparece em [`whatsapp_instances` de um disparo](/api-reference/broad
 
 <Warning>
   Os dois usam formatos **diferentes**. No envio avulso, `template_components` segue o formato bruto da
-  Meta. Nos disparos, `cloudTemplate.variables` é o mapeamento da SocialSell, que resolve o valor de cada
+  Meta. Nos disparos, `cloudTemplate.variables` é o mapeamento do SocialSell, que resolve o valor de cada
   variável por contato.
 </Warning>
 
@@ -99,7 +99,7 @@ A categoria vem em `cloud_template.category` no objeto do disparo.
 
 ## Cobrança
 
-As mensagens do canal Oficial são cobradas **pela Meta, direto na conta do cliente** — não passam pela SocialSell e não consomem créditos da plataforma.
+As mensagens do canal Oficial são cobradas **pela Meta, direto na conta do cliente** — não passam pelo SocialSell e não consomem créditos da plataforma.
 
 <Warning>
   Sem moeda e forma de pagamento configuradas no portfólio de negócios da Meta, a Meta **aceita** o envio

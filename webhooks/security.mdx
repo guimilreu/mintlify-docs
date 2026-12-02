@@ -1,9 +1,9 @@
 ---
 title: "Segurança e verificação"
-description: "Como validar a assinatura HMAC de cada entrega para garantir que ela veio da SocialSell."
+description: "Como validar a assinatura HMAC de cada entrega para garantir que ela veio do SocialSell."
 ---
 
-Qualquer pessoa que descubra a URL do seu webhook pode simular uma entrega. Por isso a SocialSell assina cada requisição com HMAC-SHA256 usando o `secret` da assinatura — e você **deve** validar antes de processar qualquer payload.
+Qualquer pessoa que descubra a URL do seu webhook pode simular uma entrega. Por isso o SocialSell assina cada requisição com HMAC-SHA256 usando o `secret` da assinatura — e você **deve** validar antes de processar qualquer payload.
 
 ## Os headers de cada entrega
 

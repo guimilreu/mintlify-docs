@@ -24,7 +24,7 @@ async function processar(evento) {
 
 ## Timeout e resposta esperada
 
-A SocialSell aguarda **10 segundos**. Passou disso, a entrega conta como falha e entra na fila de retentativa.
+O SocialSell aguarda **10 segundos**. Passou disso, a entrega conta como falha e entra na fila de retentativa.
 
 - **Sucesso:** qualquer `2xx` (200, 201, 202, 204).
 - **Falha:** qualquer outro status, timeout ou erro de conexão.
