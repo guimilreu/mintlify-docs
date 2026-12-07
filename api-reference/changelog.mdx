@@ -7,6 +7,13 @@ O que pode mudar sem aviso e o que exige uma versão nova está em [Versionament
 
 ---
 
+## 7 de dezembro de 2026 — falha de envio na API e no webhook
+
+- **Webhook `message.failed`**: sai quando uma mensagem para o contato ou grupo não chega ao canal, inclusive quando o WhatsApp recusa segundos depois de aceitar o envio (o `201` e o `message.sent` já tinham saído). Vale para envios pela API, painel, automação, agente de IA, agendamento e disparo. Veja [Eventos](/webhooks/events).
+- **`status` e `error` no objeto mensagem**: `GET /v1/conversations/:id/messages` e os webhooks de mensagem passam a trazer `status` (`pending`, `sent`, `delivered`, `read`, `failed`, `received`) e, na falha, `error: {code, message}`. Campos novos; nenhum mudou.
+
+---
+
 ## 1º de novembro de 2026 — agentes de IA: chave Pix
 
 - **`tools_allowed.send_pix_key`** (padrão `false`): com ela ligada, o agente envia ao cliente o card de uma chave Pix salva pela equipe, escolhida pelo apelido, em conversas do WhatsApp por QR Code. O campo novo aparece na resposta de `/v1/ai-agents`; quem não o envia continua com a ferramenta desligada.

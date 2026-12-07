@@ -62,6 +62,8 @@ Se não existir conversa entre o contato e aquele número ou página, uma é cri
 
 A mensagem é gravada na conversa antes de sair e dispara o webhook [`message.sent`](/webhooks/events), com `channel` e, em grupo, `conversation_type: "group"` e `group`.
 
+O `201` confirma que o canal aceitou o envio, não que entregou. O WhatsApp pode recusar a mensagem segundos depois (por exemplo, número restrito para iniciar conversas). Nesse caso sai o webhook [`message.failed`](/webhooks/events), com o código e o motivo em `message.error`, e a mensagem fica com `status: "failed"` em [`GET /v1/conversations/:id/messages`](/api-reference/conversations/messages).
+
 ## Envio para grupo
 
 O grupo vem de [`GET /v1/whatsapp-instances/:id/groups`](/api-reference/lookup/whatsapp-groups). Aceita texto e mídia; modelo não é enviado para grupo.
