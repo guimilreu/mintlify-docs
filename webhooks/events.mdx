@@ -83,6 +83,7 @@ Todo evento chega no mesmo envelope. O que muda é o conteúdo de `data`:
 | `message.received` | Mensagem recebida |
 | `message.sent` | Mensagem enviada |
 | `message.edited` | Mensagem editada |
+| `message.failed` | Mensagem com falha |
 | `channel.connected` | Canal conectado |
 | `channel.disconnected` | Canal desconectado |
 | `ai_agent.handoff` | IA passou para humano |
@@ -1992,7 +1993,9 @@ O contato mandou uma mensagem — WhatsApp, Instagram, Messenger ou chat do site
       "is_internal_note": false,
       "reactions": [],
       "sent_at": "2026-08-20T14:30:00.000Z",
-      "edited_at": null
+      "edited_at": null,
+      "status": "received",
+      "error": null
     },
     "conversation_id": "664d1e2f3a4b5c6789012348",
     "contact": {
@@ -2031,7 +2034,9 @@ Saiu uma mensagem para o contato ou grupo — por atendente, automação, agente
       "is_internal_note": false,
       "reactions": [],
       "sent_at": "2026-08-20T14:30:00.000Z",
-      "edited_at": null
+      "edited_at": null,
+      "status": "sent",
+      "error": null
     },
     "conversation_id": "664d1e2f3a4b5c6789012348",
     "contact": {
@@ -2067,9 +2072,52 @@ Uma mensagem de WhatsApp foi editada. Traz o conteúdo anterior.
       "is_internal_note": false,
       "reactions": [],
       "sent_at": "2026-08-20T14:30:00.000Z",
-      "edited_at": "2026-08-20T14:30:00.000Z"
+      "edited_at": "2026-08-20T14:30:00.000Z",
+      "status": "received",
+      "error": null
     },
     "previous_content": "Perfeito, pode enviar o contrato.",
+    "conversation_id": "664d1e2f3a4b5c6789012348",
+    "contact": {
+      "id": "664f1a2b3c4d5e6f78901234",
+      "name": "João Silva"
+    },
+    "channel": "whatsapp",
+    "conversation_type": "direct",
+    "group": null
+  }
+}
+```
+
+### `message.failed`
+
+Uma mensagem para o contato ou grupo não foi entregue ao WhatsApp, Instagram ou Messenger. Pode chegar depois do `message.sent`, quando o canal recusa o envio já aceito. `message.error` traz o código e o motivo.
+
+```json
+{
+  "id": "evt_9f2c1a7b4e8d0c3a5b6f7e81",
+  "type": "message.failed",
+  "created_at": "2026-08-20T14:30:00.000Z",
+  "organization_id": "664a1b2c3d4e5f6789012345",
+  "data": {
+    "message": {
+      "id": "664e1f2a3b4c5d6789012349",
+      "conversation_id": "664d1e2f3a4b5c6789012348",
+      "content": "Olá, João! Sua consulta é amanhã às 14h.",
+      "type": "text",
+      "sender": "agent",
+      "sent_by": null,
+      "media": null,
+      "is_internal_note": false,
+      "reactions": [],
+      "sent_at": "2026-08-20T14:30:00.000Z",
+      "edited_at": null,
+      "status": "failed",
+      "error": {
+        "code": 463,
+        "message": "O WhatsApp recusou o envio: este número está restrito para iniciar conversas com quem ainda não escreveu para ele. Aguarde a restrição sair antes de enviar para contatos novos."
+      }
+    },
     "conversation_id": "664d1e2f3a4b5c6789012348",
     "contact": {
       "id": "664f1a2b3c4d5e6f78901234",
@@ -2512,7 +2560,9 @@ Um contato respondeu a um disparo em massa (primeira resposta, até 72 h depois 
       "is_internal_note": false,
       "reactions": [],
       "sent_at": "2026-08-20T14:30:00.000Z",
-      "edited_at": null
+      "edited_at": null,
+      "status": "received",
+      "error": null
     }
   }
 }
