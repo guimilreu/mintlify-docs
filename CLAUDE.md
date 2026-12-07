@@ -1,7 +1,5 @@
 # mintlify-docs — documentação pública da API
 
-Se as regras transversais ainda não estiverem no contexto, ler [`../CLAUDE.md`](../CLAUDE.md).
-
 Mintlify em MDX com frontmatter YAML; configuração em `docs.json`. Tudo em pt-BR, títulos em Title Case, segunda pessoa, voz ativa e uma ideia por frase. Código/campo/rota em `código`; elementos da UI em **negrito**.
 
 ## Vocabulário
