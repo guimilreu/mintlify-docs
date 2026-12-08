@@ -44,7 +44,8 @@ curl "https://api.socialsell.ai/v1/conversations/664632f1260b42723a5ed4ed/messag
       "sent_at": "2026-06-10T10:05:00.000Z",
       "edited_at": null,
       "status": "received",
-      "error": null
+      "error": null,
+      "imported": false
     },
     {
       "id": "664c7d6322882046cece02f6",
@@ -59,12 +60,21 @@ curl "https://api.socialsell.ai/v1/conversations/664632f1260b42723a5ed4ed/messag
       "media": null,
       "is_internal_note": false,
       "reactions": [
-        { "emoji": "👍", "sender": "contact" }
+        {
+          "emoji": "👍",
+          "author": {
+            "type": "contact",
+            "id": "664b2c3d4e5f67890123456a",
+            "name": "João Silva"
+          },
+          "reacted_at": "2026-06-10T10:08:00.000Z"
+        }
       ],
       "sent_at": "2026-06-10T10:07:00.000Z",
       "edited_at": null,
       "status": "read",
-      "error": null
+      "error": null,
+      "imported": false
     },
     {
       "id": "66468f896da3f6445c391e5f",
@@ -84,7 +94,8 @@ curl "https://api.socialsell.ai/v1/conversations/664632f1260b42723a5ed4ed/messag
       "sent_at": "2026-06-10T10:10:00.000Z",
       "edited_at": null,
       "status": "received",
-      "error": null
+      "error": null,
+      "imported": false
     },
     {
       "id": "6646901a6da3f6445c391e60",
@@ -102,7 +113,8 @@ curl "https://api.socialsell.ai/v1/conversations/664632f1260b42723a5ed4ed/messag
       "error": {
         "code": 463,
         "message": "O WhatsApp recusou o envio: este número está restrito para iniciar conversas com quem ainda não escreveu para ele. Aguarde a restrição sair antes de enviar para contatos novos."
-      }
+      },
+      "imported": false
     }
   ],
   "meta": {
@@ -123,18 +135,33 @@ curl "https://api.socialsell.ai/v1/conversations/664632f1260b42723a5ed4ed/messag
 | `type` | string | `text`, `image`, `video`, `audio`, `document` |
 | `sender` | string | `contact`, `agent`, `ai_agent`, `system` |
 | `sent_by` | object\|null | Membro que enviou `{id, name}`. `null` para mensagens do contato, do agente de IA e das que saíram pelo celular, pela API ou por automação |
-| `media` | object\|null | Mídia: `{url, mime_type, filename, size_bytes}` |
+| `media` | object\|null | Mídia: `{url, mime_type, filename, size_bytes}`. `url` vem `null` quando o arquivo não está disponível: o download falhou, o remetente apagou a mídia ou ela pertence a uma mensagem importada e ainda não foi buscada |
 | `is_internal_note` | boolean | Se é comentário interno (não visível ao contato) |
-| `reactions` | array | Reações: `[{emoji, sender}]` |
+| `reactions` | array | Reações: `[{emoji, author: {type, id, name}, reacted_at}]`. `author.type` é `contact`, `business` ou `unknown` |
 | `sent_at` | string | Timestamp de envio |
 | `edited_at` | string \| null | Quando a mensagem foi editada, se foi |
-| `status` | string | `pending` (ainda saindo), `sent`, `delivered`, `read` e `failed` para mensagens enviadas; `received` para as do contato |
+| `status` | string | `pending` (ainda saindo), `sent`, `delivered`, `read` e `failed` para mensagens enviadas; `received` para as do contato. Veja [Status de envio](#status-de-envio) |
 | `error` | object \| null | Só com `status: "failed"`: `{code, message}`. `code` é o código do canal (ex.: `463` no WhatsApp por QR Code, conta restrita para iniciar conversas) ou `null`; `message` explica o motivo em português |
+| `imported` | boolean | `true` quando a mensagem veio da importação das conversas antigas de um número por QR Code. `sent_at` é a data original da mensagem. Mensagem importada não dispara webhook |
 
-<Note>
-  O WhatsApp pode aceitar o envio e recusar a mensagem segundos depois, já com o `201` respondido e o
-  `message.sent` entregue. Assine [`message.failed`](/webhooks/events) para saber na hora, ou consulte o `status` aqui.
-</Note>
+## Status de envio
+
+O `status` de uma mensagem enviada só avança: `pending` → `sent` → `delivered` → `read`. Uma confirmação atrasada nunca devolve a mensagem a um status anterior. `failed` substitui `pending` ou `sent`; mensagem já entregue ou lida não vira `failed`.
+
+No WhatsApp por QR Code, a mensagem fica `pending` até o WhatsApp confirmar que recebeu o envio. A confirmação costuma chegar em segundos. Se ela não vier em cerca de 2 minutos, a mensagem passa a `sent`; uma recusa ou entrega que chegue depois ainda atualiza o status.
+
+O WhatsApp pode recusar a mensagem depois de aceitar o envio, já com o `201` respondido e o `message.sent` entregue. Assine [`message.failed`](/webhooks/events) para saber na hora, ou consulte o `status` aqui.
+
+### Número restrito pelo WhatsApp
+
+O WhatsApp pode restringir temporariamente um número por QR Code para iniciar conversas. O número continua respondendo quem já escreveu para ele; só o envio para quem nunca escreveu é barrado. A falha aparece de duas formas:
+
+| Situação | `error.code` | `error.message` |
+|----------|--------------|-----------------|
+| O WhatsApp recusou depois de aceitar o envio | `463` | Começa com "O WhatsApp recusou o envio" e traz o fim da restrição quando o WhatsApp informa |
+| O SocialSell já sabia da restrição e não enviou | `null` | Começa com "Não enviada" e traz o fim da restrição quando o WhatsApp informa |
+
+Nos dois casos sai o webhook `message.failed`. Não reenvie enquanto a restrição durar: cada nova tentativa para contato novo conta como abordagem e agrava a restrição.
 
 <Note>
   `meta.total` vem de um contador denormalizado da conversa e pode divergir levemente da contagem real

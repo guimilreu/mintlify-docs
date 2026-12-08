@@ -7,6 +7,16 @@ O que pode mudar sem aviso e o que exige uma versão nova está em [Versionament
 
 ---
 
+## 8 de dezembro de 2026 — mensagens importadas e confirmação de envio
+
+- **`imported` no objeto mensagem**: `true` nas mensagens que vieram da importação das conversas antigas de um número por QR Code. Elas aparecem em `GET /v1/conversations/:id/messages` com a data original e não disparam webhook. Campo novo; nenhum mudou.
+- **`media.url` pode vir `null`**: acontece quando o arquivo recebido não está disponível (download falhou, mídia apagada pelo remetente ou mídia de mensagem importada ainda não buscada).
+- **`pending` no WhatsApp por QR Code**: a mensagem enviada fica `pending` até o WhatsApp confirmar o envio, por até cerca de 2 minutos, e só então passa a `sent` ou `failed`. O status nunca regride. Veja [Status de envio](/api-reference/conversations/messages#status-de-envio).
+- **`WHATSAPP_NUMBER_RESTRICTED`**: `POST /v1/messages/send` responde `422` com esse código quando o número está restrito pelo WhatsApp para iniciar conversas e o contato nunca escreveu para ele. A mensagem fica `failed` com `error.code: null` e sai `message.failed`.
+- **`reason` em `channel.disconnected`**: no WhatsApp por QR Code passa a vir `connection_replaced` ou `reconnect_slow` quando o número caiu e volta sozinho. Nas demais quedas continua `null`.
+
+---
+
 ## 7 de dezembro de 2026 — falha de envio na API e no webhook
 
 - **Webhook `message.failed`**: sai quando uma mensagem para o contato ou grupo não chega ao canal, inclusive quando o WhatsApp recusa segundos depois de aceitar o envio (o `201` e o `message.sent` já tinham saído). Vale para envios pela API, painel, automação, agente de IA, agendamento e disparo. Veja [Eventos](/webhooks/events).

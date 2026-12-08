@@ -54,7 +54,8 @@ O campo `channel` distingue os dois canais: `official` (WhatsApp Oficial, aceita
 | `id` | string | ID da instância — use em `whatsapp_instance_id` |
 | `name` | string\|null | Nome da instância |
 | `phone` | string\|null | Número de telefone |
-| `status` | string | `connected` ou `disconnected` |
+| `status` | string | `connected` quando o número está pronto para enviar. Qualquer outro valor (`connecting`, `close`, `disconnected`) significa que ele não está enviando agora |
+| `channel` | string | `official` (API Oficial) ou `qrcode` (WhatsApp por QR Code) |
 | `avatar_url` | string\|null | URL do avatar do número |
 | `created_at` | string | Timestamp de criação |
 | `updated_at` | string | Timestamp de atualização |
