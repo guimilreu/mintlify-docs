@@ -1995,7 +1995,8 @@ O contato mandou uma mensagem — WhatsApp, Instagram, Messenger ou chat do site
       "sent_at": "2026-08-20T14:30:00.000Z",
       "edited_at": null,
       "status": "received",
-      "error": null
+      "error": null,
+      "imported": false
     },
     "conversation_id": "664d1e2f3a4b5c6789012348",
     "contact": {
@@ -2036,7 +2037,8 @@ Saiu uma mensagem para o contato ou grupo — por atendente, automação, agente
       "sent_at": "2026-08-20T14:30:00.000Z",
       "edited_at": null,
       "status": "sent",
-      "error": null
+      "error": null,
+      "imported": false
     },
     "conversation_id": "664d1e2f3a4b5c6789012348",
     "contact": {
@@ -2074,7 +2076,8 @@ Uma mensagem de WhatsApp foi editada. Traz o conteúdo anterior.
       "sent_at": "2026-08-20T14:30:00.000Z",
       "edited_at": "2026-08-20T14:30:00.000Z",
       "status": "received",
-      "error": null
+      "error": null,
+      "imported": false
     },
     "previous_content": "Perfeito, pode enviar o contrato.",
     "conversation_id": "664d1e2f3a4b5c6789012348",
@@ -2116,7 +2119,8 @@ Uma mensagem para o contato ou grupo não foi entregue ao WhatsApp, Instagram ou
       "error": {
         "code": 463,
         "message": "O WhatsApp recusou o envio: este número está restrito para iniciar conversas com quem ainda não escreveu para ele. Aguarde a restrição sair antes de enviar para contatos novos."
-      }
+      },
+      "imported": false
     },
     "conversation_id": "664d1e2f3a4b5c6789012348",
     "contact": {
@@ -2154,7 +2158,7 @@ Um canal de atendimento entrou no ar. `channel` diz qual.
 
 ### `channel.disconnected`
 
-Um canal de atendimento caiu. É o evento mais importante para monitoramento — enquanto ele estiver fora, nenhuma mensagem entra ou sai por esse canal.
+Um canal de atendimento caiu. É o evento mais importante para monitoramento — enquanto ele estiver fora, nenhuma mensagem entra ou sai por esse canal. No WhatsApp por QR Code, `reason` vem como `connection_replaced` (o número foi aberto em outro lugar) ou `reconnect_slow` (as tentativas rápidas de reconexão se esgotaram); nos dois casos a reconexão é automática. Nas demais quedas, `reason` é `null`.
 
 ```json
 {
@@ -2168,7 +2172,7 @@ Um canal de atendimento caiu. É o evento mais importante para monitoramento —
       "id": "664c0000000000000000001a",
       "name": "WhatsApp Comercial"
     },
-    "reason": "sessão encerrada no aparelho"
+    "reason": "connection_replaced"
   }
 }
 ```
@@ -2562,7 +2566,8 @@ Um contato respondeu a um disparo em massa (primeira resposta, até 72 h depois 
       "sent_at": "2026-08-20T14:30:00.000Z",
       "edited_at": null,
       "status": "received",
-      "error": null
+      "error": null,
+      "imported": false
     }
   }
 }

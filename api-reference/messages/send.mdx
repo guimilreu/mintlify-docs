@@ -64,6 +64,8 @@ A mensagem é gravada na conversa antes de sair e dispara o webhook [`message.se
 
 O `201` confirma que o canal aceitou o envio, não que entregou. O WhatsApp pode recusar a mensagem segundos depois (por exemplo, número restrito para iniciar conversas). Nesse caso sai o webhook [`message.failed`](/webhooks/events), com o código e o motivo em `message.error`, e a mensagem fica com `status: "failed"` em [`GET /v1/conversations/:id/messages`](/api-reference/conversations/messages).
 
+No WhatsApp por QR Code, a mensagem fica com `status: "pending"` na conversa e no `message.sent` até o WhatsApp confirmar o envio, o que pode levar cerca de 2 minutos. Veja [Status de envio](/api-reference/conversations/messages#status-de-envio).
+
 ## Envio para grupo
 
 O grupo vem de [`GET /v1/whatsapp-instances/:id/groups`](/api-reference/lookup/whatsapp-groups). Aceita texto e mídia; modelo não é enviado para grupo.
@@ -276,6 +278,7 @@ No envio de modelo, `type` vem como `template` — valor fora da lista de `type`
 | `GROUP_REQUIRES_QR_NUMBER` | `422` | O grupo está em número do WhatsApp Oficial |
 | `TEMPLATE_NOT_SUPPORTED_FOR_GROUP` | `422` | `template_name` informado com `group_id` |
 | `MESSAGE_SEND_FAILED` | `422` | O WhatsApp recusou o envio (número desconectado, fora do grupo, sem permissão para escrever etc.). A mensagem traz o motivo e fica como `failed` na conversa |
+| `WHATSAPP_NUMBER_RESTRICTED` | `422` | O número por QR Code está restrito pelo WhatsApp para iniciar conversas e o contato nunca escreveu para ele. A mensagem traz o fim da restrição, quando informado, e fica como `failed` na conversa. Envios para quem já escreveu seguem normais |
 | `WHATSAPP_INVALID_RECIPIENT`, `WHATSAPP_CLOUD_MEDIA_INVALID` e demais `WHATSAPP_CLOUD_*` | `422` | Recusa do WhatsApp Oficial com código próprio. A mensagem traz o motivo |
 | `NO_WHATSAPP_JID` | `422` | Código legado devolvido quando o contato não possui telefone utilizável. A mensagem orienta cadastrar um telefone válido com DDI e o corpo traz `reason: "WHATSAPP_PHONE_REQUIRED"` |
 | `NO_WHATSAPP_INSTANCE` | `422` | Sem instância WhatsApp conectada |
