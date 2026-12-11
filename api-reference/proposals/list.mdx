@@ -43,6 +43,8 @@ curl "https://api.socialsell.ai/v1/proposals?status=sent,viewed&limit=10" \
       "title": "Proposta Enterprise ACME",
       "internal_code": "PROP-2026-0042",
       "status": "viewed",
+      "deal_id": "664632f1260b42723a5ed4ed",
+      "contact_id": "664f1a2b3c4d5e6f78901234",
       "subtotal": 12000,
       "discount_total": 10,
       "discount_type": "percentage",
@@ -78,6 +80,8 @@ Na última página, `has_more` vem `false` e `next_cursor` não aparece. Veja [P
 | `title` | string | Título |
 | `internal_code` | string\|null | Código sequencial da organização, no formato `PROP-AAAA-NNNN` |
 | `status` | string | `draft`, `sent`, `viewed`, `accepted`, `rejected`, `expired` |
+| `deal_id` | string | ID do negócio ao qual a proposta pertence |
+| `contact_id` | string\|null | ID do contato principal do negócio. `null` quando o negócio não tem contato |
 | `subtotal` | number | Soma dos itens, antes do desconto geral |
 | `discount_total` | number | Valor do desconto geral. Em `percentage`, é o percentual; em `fixed`, é o valor na moeda da proposta |
 | `discount_type` | string | `fixed` ou `percentage` |
@@ -106,7 +110,7 @@ Valores monetários vêm em unidades da moeda, não em centavos: `10800` em `BRL
 | `rejected` | O cliente recusou |
 | `expired` | Passou de `valid_until` sem resposta |
 
-Uma proposta `sent` ou `viewed` com `valid_until` no passado pode aparecer com o status anterior até ser marcada como `expired`. Compare `valid_until` com a data atual quando a validade importar.
+Uma proposta `sent` ou `viewed` com `valid_until` no passado já vem como `expired`, o mesmo status que o painel mostra. O filtro `status` usa o status gravado, atualizado de hora em hora: logo depois do vencimento, a proposta ainda é encontrada por `status=sent` ou `status=viewed`, e não por `status=expired`.
 
 Os eventos de proposta (`proposal.created`, `proposal.sent`, `proposal.viewed`, `proposal.action`, `proposal.accepted` e `proposal.rejected`) entregam o mesmo objeto no campo `proposal`. Veja [Eventos](/webhooks/events).
 
@@ -116,4 +120,5 @@ Além dos erros comuns a toda a API — [autenticação](/api-reference/authenti
 
 | Código | Status | Descrição |
 |--------|--------|-----------|
-| `INTERNAL_ERROR` | `500` | Falha interna ao processar a requisição, inclusive data fora do formato ISO 8601 em `created_after` ou `created_before` |
+| `VALIDATION_ERROR` | `400` | Data fora do formato ISO 8601 em `created_after` ou `created_before`. `details[].field` indica o parâmetro |
+| `INTERNAL_ERROR` | `500` | Falha interna ao processar a requisição |
