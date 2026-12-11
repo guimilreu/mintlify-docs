@@ -26,7 +26,7 @@ GET /v1/conversations
 | `updated_after` | string | ISO 8601 — conversas atualizadas após esta data |
 | `objective` | string | Depreciado. Aceito por compatibilidade, sem filtrar os resultados |
 | `ai_managed` | boolean | `true` — gerenciadas por agente de IA |
-| `whatsapp_instance_id` | string | ID da instância WhatsApp |
+| `whatsapp_instance_id` | string | ID do número do WhatsApp |
 | `messenger_page_id` | string | ID da página Messenger |
 | `instagram_account_id` | string | ID da conta Instagram |
 
@@ -94,7 +94,7 @@ curl "https://api.socialsell.ai/v1/conversations?status=open&channel=whatsapp&un
 | `contact` | object \| null | Contato `{id, name, phone}`. `null` em grupo |
 | `group` | object \| null | Grupo `{id, name, participants_count}`. Só em `type: "group"`; o `id` serve como `group_id` no envio |
 | `channel` | string | `whatsapp`, `instagram`, `messenger`, `web_chat` (chat do site) ou `other` |
-| `whatsapp_instance` | object\|null | Instância WhatsApp `{id, name, phone}` |
+| `whatsapp_instance` | object\|null | Número do WhatsApp `{id, name, phone}` |
 | `messenger_page` | object\|null | Página Messenger `{id, page_id, page_name}` |
 | `instagram_account` | object\|null | Conta Instagram `{id, username}` |
 | `status` | string | `open` ou `closed` |
