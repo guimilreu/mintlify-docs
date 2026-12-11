@@ -81,7 +81,7 @@ description: "Formato padrão de erro e referência completa dos códigos da API
 |--------|--------|-----------|
 | `MISSING_API_KEY` | `401` | Header `Authorization` ausente |
 | `INVALID_API_KEY_FORMAT` | `401` | A chave não começa com `sk_live_` |
-| `INVALID_API_KEY` | `401` | Chave inválida, expirada ou revogada |
+| `INVALID_API_KEY` | `401` | Chave inválida, expirada ou revogada. O corpo traz `reason`: `not_found`, `expired` ou `revoked` |
 | `INSUFFICIENT_SCOPES` | `403` | A chave não tem o escopo necessário. O corpo traz `required_scopes`, `missing_scopes` e `your_scopes` |
 | `PLAN_RESTRICTION` | `403` | Recurso indisponível no plano atual. O corpo traz `required_plan` e `current_plan` |
 

@@ -1,6 +1,6 @@
 ---
-title: "Instâncias WhatsApp"
-description: "Lista as instâncias WhatsApp conectadas à organização."
+title: "Números do WhatsApp"
+description: "Lista os números do WhatsApp conectados à organização."
 ---
 
 ## Endpoint
@@ -11,7 +11,7 @@ GET /v1/whatsapp-instances
 
 **Escopo necessário:** `read:whatsapp_instances`
 
-Use para obter IDs de instâncias para usar em `whatsapp_instance_id` ao enviar mensagens.
+Use para obter os IDs dos números para usar em `whatsapp_instance_id` ao enviar mensagens.
 
 ## Exemplo de requisição
 
@@ -47,12 +47,12 @@ curl "https://api.socialsell.ai/v1/whatsapp-instances" \
 O campo `channel` distingue os dois canais: `official` (WhatsApp Oficial, aceita modelo e é cobrado pela Meta) e `qrcode`.
 </Note>
 
-## Objeto instância
+## Objeto número
 
 | Campo | Tipo | Descrição |
 |-------|------|-----------|
-| `id` | string | ID da instância — use em `whatsapp_instance_id` |
-| `name` | string\|null | Nome da instância |
+| `id` | string | ID do número — use em `whatsapp_instance_id` |
+| `name` | string\|null | Nome do número |
 | `phone` | string\|null | Número de telefone |
 | `status` | string | `connected` quando o número está pronto para enviar. Qualquer outro valor (`connecting`, `close`, `disconnected`) significa que ele não está enviando agora |
 | `channel` | string | `official` (API Oficial) ou `qrcode` (WhatsApp por QR Code) |

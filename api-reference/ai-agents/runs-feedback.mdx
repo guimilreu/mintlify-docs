@@ -17,7 +17,7 @@ O feedback humano é usado para monitorar a qualidade dos agentes e identificar 
 
 | Campo | Tipo | Obrigatório | Descrição |
 |-------|------|-------------|-----------|
-| `rating` | number | Sim | Avaliação de `1` a `5`. Fora da faixa devolve `400` |
+| `rating` | number | Sim | Avaliação de `1` a `5`. Ausente ou fora da faixa devolve `400 VALIDATION_ERROR` |
 | `issues` | string[] | Não | Problemas identificados |
 | `comment` | string | Não | Comentário livre |
 
@@ -51,6 +51,6 @@ O corpo devolvido é a execução completa, já com `evaluation.humanFeedback` p
 
 | Código | Status | Descrição |
 |--------|--------|-----------|
-| `VALIDATION_ERROR` | `400` | `rating` fora de `1`–`5`, `issue` fora da lista, ou `comment` acima de 1000 caracteres |
+| `VALIDATION_ERROR` | `400` | `rating` ausente ou fora de `1`–`5`, `issue` fora da lista, ou `comment` acima de 1000 caracteres |
 | `INVALID_ID` | `400` | ID com formato inválido |
 | `NOT_FOUND` | `404` | Execução não encontrada |

@@ -142,6 +142,13 @@
             ]
           },
           {
+            "group": "Propostas",
+            "pages": [
+              "api-reference/proposals/list",
+              "api-reference/proposals/get"
+            ]
+          },
+          {
             "group": "Funis de venda",
             "pages": [
               "api-reference/pipelines/list",

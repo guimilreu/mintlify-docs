@@ -50,7 +50,7 @@ Independentes do plano e cumulativos com o limite por minuto da chave:
 | `type` | string | Não | `text` (padrão), `image`, `video`, `audio`, `document` |
 | `content` | string | Condicional | Texto da mensagem. Obrigatório quando `type=text`, exceto em envio de modelo (`template_name`) |
 | `media_url` | string | Condicional | URL pública da mídia. Obrigatório para tipos não-texto |
-| `whatsapp_instance_id` | string | Não | ID da instância WhatsApp. Se omitido, usa a instância conectada disponível. Em grupo, a mensagem sai sempre pelo número do grupo |
+| `whatsapp_instance_id` | string | Não | ID do número do WhatsApp. Se omitido, usa um número conectado. Em grupo, a mensagem sai sempre pelo número do grupo |
 | `messenger_page_id` | string | Não | ID local da conexão Messenger. Se omitido, o contato precisa ter vínculo único comprovado; ambiguidade retorna `409 CONNECTION_REQUIRED` |
 | `template_name` | string | Não | Nome do modelo aprovado. **Só funciona em número do WhatsApp Oficial** |
 | `template_language` | string | Não | Idioma do modelo. Padrão: `pt_BR`. Precisa bater exatamente com o modelo aprovado |
@@ -271,6 +271,7 @@ No envio de modelo, `type` vem como `template` — valor fora da lista de `type`
 | `MISSING_MEDIA_URL` | `400` | `media_url` ausente para mensagens de mídia |
 | `CONTACT_NOT_FOUND` | `404` | Contato não encontrado |
 | `GROUP_NOT_FOUND` | `404` | Grupo não encontrado nesta organização |
+| `DEMO_CONTACT` | `409` | O contato é um contato de exemplo da conta, com telefone fictício. Nada é enviado nem gravado na conversa |
 | `IDEMPOTENCY_IN_PROGRESS` | `409` | A primeira tentativa com esta `Idempotency-Key` ainda está em envio |
 | `IDEMPOTENCY_KEY_FAILED` | `409` | A tentativa com esta `Idempotency-Key` falhou. Envie com uma chave nova |
 | `IDEMPOTENCY_KEY_REUSED` | `422` | A `Idempotency-Key` já foi usada com outro conteúdo |
@@ -281,7 +282,7 @@ No envio de modelo, `type` vem como `template` — valor fora da lista de `type`
 | `WHATSAPP_NUMBER_RESTRICTED` | `422` | O número por QR Code está restrito pelo WhatsApp para iniciar conversas e o contato nunca escreveu para ele. A mensagem traz o fim da restrição, quando informado, e fica como `failed` na conversa. Envios para quem já escreveu seguem normais |
 | `WHATSAPP_INVALID_RECIPIENT`, `WHATSAPP_CLOUD_MEDIA_INVALID` e demais `WHATSAPP_CLOUD_*` | `422` | Recusa do WhatsApp Oficial com código próprio. A mensagem traz o motivo |
 | `NO_WHATSAPP_JID` | `422` | Código legado devolvido quando o contato não possui telefone utilizável. A mensagem orienta cadastrar um telefone válido com DDI e o corpo traz `reason: "WHATSAPP_PHONE_REQUIRED"` |
-| `NO_WHATSAPP_INSTANCE` | `422` | Sem instância WhatsApp conectada |
+| `NO_WHATSAPP_INSTANCE` | `422` | Nenhum número do WhatsApp conectado |
 | `NO_MESSENGER_PSID` | `422` | Contato sem PSID Messenger |
 | `NO_MESSENGER_PAGE` | `422` | Sem página Messenger conectada |
 | `TEMPLATE_REQUIRES_OFFICIAL_NUMBER` | `422` | `template_name` informado, mas o número é por QR Code. Modelo só existe no WhatsApp Oficial |

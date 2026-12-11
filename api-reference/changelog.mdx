@@ -7,6 +7,14 @@ O que pode mudar sem aviso e o que exige uma versão nova está em [Versionament
 
 ---
 
+## 11 de dezembro de 2026 — contato de exemplo e nota obrigatória no feedback
+
+- **`DEMO_CONTACT`**: `POST /v1/messages/send` e `POST /v1/conversations/send` respondem `409` com esse código quando `contact_id` é um contato de exemplo da conta, criado com telefone fictício. Nada é enviado nem gravado na conversa, e nenhum webhook sai.
+- **`rating` obrigatório no feedback**: `POST /v1/ai-agents/runs/:id/feedback` sem `rating` responde `400 VALIDATION_ERROR`, com `details` apontando o campo. Antes, um corpo com `verdict` e sem nota era aceito e gravava um feedback vazio; `verdict` não faz parte da API pública e agora é ignorado. A faixa continua de `1` a `5`.
+- **Textos de erro**: algumas mensagens em `error.message` passaram a usar o vocabulário das telas, como "funil" no lugar de "pipeline". Códigos, campos e eventos não mudaram. Trate erros por `error.code`, nunca pelo texto.
+
+---
+
 ## 8 de dezembro de 2026 — mensagens importadas e confirmação de envio
 
 - **`imported` no objeto mensagem**: `true` nas mensagens que vieram da importação das conversas antigas de um número por QR Code. Elas aparecem em `GET /v1/conversations/:id/messages` com a data original e não disparam webhook. Campo novo; nenhum mudou.
