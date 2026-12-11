@@ -24,6 +24,7 @@ Ao criar uma API Key, você define quais **escopos** ela possui. Um escopo é um
 | `write:messages` | Escrita | Todos | Enviar mensagens via WhatsApp/Messenger |
 | `read:tasks` | Leitura | Módulo CRM | Listar e buscar tarefas |
 | `write:tasks` | Escrita | Módulo CRM | Criar, editar e excluir tarefas |
+| `read:proposals` | Leitura | Todos | Listar e buscar propostas |
 | `read:webhooks` | Leitura | Módulo Webhooks | Listar assinaturas de webhooks |
 | `write:webhooks` | Escrita | Módulo Webhooks | Criar e editar assinaturas de webhooks |
 | `read:broadcasts` | Leitura | Growth+ | Listar disparos em massa |
@@ -121,6 +122,7 @@ O painel oferece três conjuntos prontos. Nada impede montar o seu, mas estes co
 | `/conversations`, `/conversations/:id/messages` | `read:conversations` | `write:conversations` |
 | `/messages/send`, `/conversations/send` | — | `write:messages` |
 | `/tasks` | `read:tasks` | `write:tasks` |
+| `/proposals` | `read:proposals` | — |
 | `/broadcasts`, `/broadcasts/audience/estimate` | `read:broadcasts` | `write:broadcasts` |
 | `/ai-agents`, `/ai-agents/runs`, `/ai-agents/stats` | `read:ai_agents` | `write:ai_agents` |
 | `/webhooks`, `/webhooks/:id/deliveries` | `read:webhooks` | `write:webhooks` |
