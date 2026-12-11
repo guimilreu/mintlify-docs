@@ -104,4 +104,5 @@ Além dos erros comuns a toda a API — [autenticação](/api-reference/authenti
 
 | Código | Status | Descrição |
 |--------|--------|-----------|
+| `VALIDATION_ERROR` | `400` | Data fora do formato ISO 8601 em `due_before` ou `due_after`. `details[].field` indica o parâmetro |
 | `INTERNAL_ERROR` | `500` | Falha interna ao processar a requisição |

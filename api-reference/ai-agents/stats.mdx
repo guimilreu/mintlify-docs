@@ -124,4 +124,4 @@ curl "https://api.socialsell.ai/v1/ai-agents/stats?periodDays=30" \
 
 | Código | Status | Descrição |
 |--------|--------|-----------|
-| `VALIDATION_ERROR` | `400` | Parâmetro fora do formato — por exemplo `periodDays` acima de `365` |
+| `VALIDATION_ERROR` | `400` | Parâmetro fora do formato — por exemplo `periodDays` acima de `365`, ou data fora do formato ISO 8601 em `startDate` ou `endDate` (`details[].field` indica o parâmetro) |

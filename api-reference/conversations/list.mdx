@@ -126,4 +126,5 @@ Além dos erros comuns a toda a API — [autenticação](/api-reference/authenti
 | Código | Status | Descrição |
 |--------|--------|-----------|
 | `INVALID_TYPE` | `400` | `type` diferente de `direct`, `group` ou `all` |
+| `VALIDATION_ERROR` | `400` | Data fora do formato ISO 8601 em `updated_after`. `details[].field` indica o parâmetro |
 | `INTERNAL_ERROR` | `500` | Falha interna ao processar a requisição |
